@@ -157,10 +157,24 @@ public class ModernProducerConsumerView extends JFrame {
         // Panel inferior: Gráfica y Log
         JPanel bottomPanel = createBottomPanel();
 
-        // Agregar a la ventana principal
-        add(topPanel, BorderLayout.NORTH);
-        add(centerPanel, BorderLayout.CENTER);
-        add(bottomPanel, BorderLayout.SOUTH);
+        // Envolver los tres paneles en un contenedor vertical y añadir un JScrollPane
+        JPanel contentPanel = new JPanel();
+        contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
+        contentPanel.setOpaque(false);
+        contentPanel.add(topPanel);
+        contentPanel.add(Box.createRigidArea(new Dimension(0, 15)));
+        contentPanel.add(centerPanel);
+        contentPanel.add(Box.createRigidArea(new Dimension(0, 15)));
+        contentPanel.add(bottomPanel);
+
+        JScrollPane scrollPane = new JScrollPane(contentPanel,
+                JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
+                JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+        scrollPane.getHorizontalScrollBar().setUnitIncrement(16);
+        scrollPane.setBorder(null);
+
+        add(scrollPane, BorderLayout.CENTER);
     }
 
     /**
